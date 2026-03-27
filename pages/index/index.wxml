@@ -1,0 +1,75 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">上下班打卡</view>
+    <view class="tab {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">外出打卡</view>
+  </view>
+
+  <view class="card" wx:if="{{activeTab === 0}}">
+    <view class="location-section">
+      <view class="location-name">天宝路</view>
+      <view class="location-address">广东省深圳市宝安区天宝路</view>
+    </view>
+
+    <view class="time-section">
+      <view class="time-item">
+        <view class="time-label">上班</view>
+        <view class="time-value">{{checkInTime || '--:--'}}</view>
+      </view>
+      <view class="divider"></view>
+      <view class="time-item">
+        <view class="time-label">下班</view>
+        <view class="time-value">{{checkOutTime || '--:--'}}</view>
+      </view>
+    </view>
+
+    <view class="check-btn-area">
+      <view class="check-btn" wx:if="{{!checkInTime}}" bindtap="doCheckIn">
+        <view class="check-text">上班打卡</view>
+        <view class="check-time">{{currentTime}}</view>
+      </view>
+      <view class="check-btn" wx:elif="{{!checkOutTime}}" bindtap="doCheckOut">
+        <view class="check-text">下班打卡</view>
+        <view class="check-time">{{currentTime}}</view>
+      </view>
+      <view class="check-btn checked" wx:else>
+        <view class="check-text">今日已打卡</view>
+        <view class="check-time">{{currentTime}}</view>
+      </view>
+    </view>
+
+    <view class="hint">当前时间外出打卡将同步至「上班」卡 ⓘ</view>
+  </view>
+
+  <view class="card" wx:if="{{activeTab === 1}}">
+    <view class="location-section">
+      <view class="location-name">天宝路</view>
+      <view class="location-address">广东省深圳市宝安区天宝路</view>
+    </view>
+
+    <view class="options">
+      <view class="option-item">
+        <view class="option-label">拜访客户</view>
+        <view class="option-value">添加拜访客户</view>
+        <view class="option-icon">👤</view>
+      </view>
+      <view class="option-item">
+        <view class="option-label">打卡图片</view>
+        <view class="option-value">已设置打卡需拍照</view>
+        <view class="option-icon">📷</view>
+      </view>
+      <view class="option-item">
+        <view class="option-label">打卡备注</view>
+        <view class="option-value">填写拜访记录</view>
+      </view>
+    </view>
+
+    <view class="check-btn-area">
+      <view class="check-btn out-btn">
+        <view class="check-text">外出打卡</view>
+        <view class="check-time">{{currentTime}}</view>
+      </view>
+    </view>
+
+    <view class="hint">当前时间外出打卡将同步至「上班」卡 ⓘ</view>
+  </view>
+</view>

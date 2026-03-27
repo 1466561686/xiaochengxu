@@ -1,0 +1,242 @@
+<view class="container">
+  <view class="header">
+    <text class="title" wx:if="{{activeTab === 0}}">{{currentYear}}年{{currentMonth}}月</text>
+    <text class="title" wx:if="{{activeTab === 1}}">{{currentYear}}年</text>
+    <text class="title" wx:if="{{activeTab === 2}}">{{currentYear}}年</text>
+    <view class="tabs">
+      <view class="tab {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">日</view>
+      <view class="tab {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">周</view>
+      <view class="tab {{activeTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">月</view>
+    </view>
+  </view>
+
+  <view class="content-day" wx:if="{{activeTab === 0}}">
+    <view class="calendar">
+      <view class="week-header">
+        <view class="week-day" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="days-grid">
+        <view 
+          class="day-item {{item.isCurrentMonth ? '' : 'empty'}} {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}}"
+          wx:for="{{days}}" 
+          wx:key="index"
+          bindtap="selectDay"
+          data-day="{{item}}"
+        >
+          <text class="day-text">{{item.day}}</text>
+          <view class="dot" wx:if="{{item.hasRecord && item.isCurrentMonth}}"></view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="detail-divider" wx:if="{{showDetail}}">
+      <view class="divider-arrow"></view>
+    </view>
+    
+    <view class="bottom-section" wx:if="{{showDetail}}">
+      <view class="export-btn">
+        <text>导出报表</text>
+      </view>
+      <view class="summary-card">
+        <text class="summary-icon">📑</text>
+        <text class="summary-text">我的考勤汇总</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="check-detail-card" wx:if="{{showDetail && checkInRecord}}">
+      <view class="detail-header">
+        <text class="detail-title">上下班打卡（工时{{workHours}}）</text>
+        <text class="detail-arrow">›</text>
+      </view>
+      <view class="detail-rule">打卡规则：考勤打卡</view>
+      
+      <view class="detail-records">
+        <view class="detail-record-item">
+          <text class="record-time-large">{{checkInRecord.time}}</text>
+          <view class="record-info">
+            <text class="record-label">上班</text>
+            <text class="record-status">{{checkInRecord.status}}</text>
+          </view>
+        </view>
+        
+        <view class="record-line" wx:if="{{checkInRecord && checkOutRecord}}"></view>
+        
+        <view class="detail-record-item" wx:if="{{checkOutRecord}}">
+          <text class="record-time-large">{{checkOutRecord.time}}</text>
+          <view class="record-info">
+            <text class="record-label">下班</text>
+            <text class="record-status">{{checkOutRecord.status}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="apply-hint" wx:if="{{showDetail}}">
+      <text>如有加班，可提交</text>
+      <text class="apply-link">补卡申请</text>
+    </view>
+
+    <view class="today-info" wx:if="{{!checkInRecord}}">
+      <text class="today-title">当日无需打卡</text>
+      <text class="today-hint">如有加班，可提交补卡申请</text>
+    </view>
+  </view>
+
+  <view class="content-week" wx:if="{{activeTab === 1}}">
+    <view class="nav-week">
+      <text class="nav-arrow">‹</text>
+      <text class="week-range">{{weekRange}}</text>
+    </view>
+    <view class="chart-card">
+      <view class="chart-title">上下班打卡</view>
+      <view class="chart-circle">
+        <view class="circle-progress"></view>
+        <view class="circle-inner">
+          <view class="stat-item">
+            <text class="stat-dot blue"></text>
+            <text class="stat-label">正常天数</text>
+            <text class="stat-value blue">{{normalDays}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-dot red"></text>
+            <text class="stat-label">异常天数</text>
+            <text class="stat-value red">{{abnormalDays}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="stat-row">
+        <view class="stat-col">
+          <text class="stat-col-label">迟到/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+        <view class="stat-col">
+          <text class="stat-col-label">早退/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+        <view class="stat-col">
+          <text class="stat-col-label">缺卡/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+        <view class="stat-col">
+          <text class="stat-col-label">旷工/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+        <view class="stat-col">
+          <text class="stat-col-label">其他异常/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+      </view>
+    </view>
+    <view class="leave-card">
+      <view class="leave-title">假勤/次</view>
+      <view class="leave-row">
+        <view class="leave-col">
+          <text class="leave-col-label">请假</text>
+          <text class="leave-col-value">1</text>
+        </view>
+        <view class="leave-col">
+          <text class="leave-col-label">补卡</text>
+          <text class="leave-col-value">3</text>
+        </view>
+        <view class="leave-col">
+          <text class="leave-col-label">外出</text>
+          <text class="leave-col-value">--</text>
+        </view>
+        <view class="leave-col">
+          <text class="leave-col-label">出差</text>
+          <text class="leave-col-value">--</text>
+        </view>
+        <view class="leave-col">
+          <text class="leave-col-label">外勤</text>
+          <text class="leave-col-value">--</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-month" wx:if="{{activeTab === 2}}">
+    <view class="nav-week">
+      <text class="nav-arrow">‹</text>
+      <text class="week-range">{{currentMonth}}月</text>
+    </view>
+    <view class="chart-card">
+      <view class="chart-title">上下班打卡</view>
+      <view class="chart-circle">
+        <view class="circle-progress"></view>
+        <view class="circle-inner">
+          <view class="stat-item">
+            <text class="stat-dot blue"></text>
+            <text class="stat-label">正常天数</text>
+            <text class="stat-value blue">{{normalDays}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-dot red"></text>
+            <text class="stat-label">异常天数</text>
+            <text class="stat-value red">{{abnormalDays}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="stat-row">
+        <view class="stat-col">
+          <text class="stat-col-label">迟到/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+        <view class="stat-col">
+          <text class="stat-col-label">早退/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+        <view class="stat-col">
+          <text class="stat-col-label">缺卡/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+        <view class="stat-col">
+          <text class="stat-col-label">旷工/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+        <view class="stat-col">
+          <text class="stat-col-label">其他异常/次</text>
+          <text class="stat-col-value">--</text>
+        </view>
+      </view>
+    </view>
+    <view class="leave-card">
+      <view class="leave-title">假勤/次</view>
+      <view class="leave-row">
+        <view class="leave-col">
+          <text class="leave-col-label">请假</text>
+          <text class="leave-col-value">1</text>
+        </view>
+        <view class="leave-col">
+          <text class="leave-col-label">补卡</text>
+          <text class="leave-col-value">3</text>
+        </view>
+        <view class="leave-col">
+          <text class="leave-col-label">外出</text>
+          <text class="leave-col-value">--</text>
+        </view>
+        <view class="leave-col">
+          <text class="leave-col-label">出差</text>
+          <text class="leave-col-value">--</text>
+        </view>
+        <view class="leave-col">
+          <text class="leave-col-label">外勤</text>
+          <text class="leave-col-value">--</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="divider" wx:if="{{activeTab !== 0}}"></view>
+
+  <view class="bottom-section" wx:if="{{activeTab !== 0}}">
+    <view class="export-btn">
+      <text>导出报表</text>
+    </view>
+    <view class="summary-card">
+      <text class="summary-icon">📑</text>
+      <text class="summary-text">我的考勤汇总</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>

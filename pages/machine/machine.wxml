@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="card">
+    <view class="title">添加考勤机配套打卡</view>
+    <view class="subtitle">实时统计考勤，及时打卡提醒</view>
+    
+    <view class="description">
+      支持得力、海康等110+主流品牌机型。支持指纹、人脸考勤机及考勤门禁机等设备。
+      <text class="link">查看可添加机型</text>
+    </view>
+
+    <view class="brands">
+      <view class="brand-item" wx:for="{{brands}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <button class="add-btn" bindtap="addMachine">添加考勤机</button>
+
+    <view class="empty-hint">当前暂未添加考勤机</view>
+  </view>
+
+  <view class="purchase-card">
+    <view class="purchase-title">若无考勤机，可按需选购</view>
+    <view class="product-item">
+      <view class="product-placeholder"></view>
+      <view class="product-info">
+        <view class="product-name">熵基ZK-T1</view>
+        <view class="product-desc">3000枚指纹容量，指纹快</view>
+      </view>
+    </view>
+  </view>
+</view>

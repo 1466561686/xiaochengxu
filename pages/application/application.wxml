@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">申请</view>
+    <view class="grid">
+      <view 
+        class="grid-item" 
+        wx:for="{{applications}}" 
+        wx:key="index"
+        bindtap="handleApply"
+        data-index="{{index}}"
+      >
+        <text class="item-icon">{{item.icon}}</text>
+        <text class="item-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="record-card" bindtap="viewRecords">
+    <text class="record-icon">⏱️</text>
+    <text class="record-text">申请记录</text>
+    <text class="arrow">›</text>
+  </view>
+</view>
